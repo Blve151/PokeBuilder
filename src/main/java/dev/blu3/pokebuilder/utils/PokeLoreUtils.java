@@ -73,16 +73,16 @@ public class PokeLoreUtils {
     }
 
     private static String getMoves(Pokemon pokemon) {
-        StringBuilder movesBuilder = new StringBuilder();
-        for (Move move : pokemon.getMoveSet().getMoves()) {
-            String moveName = move.getDisplayName().getString();
-            if (!moveName.equals("")) {
-                movesBuilder.append("§e").append(moveName).append("§3 / ");
+        List<String> moveStrings = new ArrayList<>();
+        for (Move move : pokemon.getMoveSet().getMovesWithNulls()) {
+            String moveName;
+            if (move != null && !(moveName = move.getDisplayName().getString()).isEmpty()) {
+                moveStrings.add("§e" + moveName);
             } else {
-                movesBuilder.append("§e" + "§cNone §3/");
+                moveStrings.add("§cNone");
             }
         }
-        String moves = movesBuilder.toString();
+        String moves = String.join(" §3/ ", moveStrings);
         moves = moves.substring(0, moves.length() - 2);
         return moves;
     }
