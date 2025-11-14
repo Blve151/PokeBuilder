@@ -141,7 +141,7 @@ public class ButtonUtils {
         HashMap<String, HashMap<String, Integer>> priceMap = dataManager.getPrices().specificPrices;
         for (MintItem mintItem : mintItems) {
             String natureStr = new ItemStack(mintItem).getDisplayName().getString().replaceAll("[\\[\\]]", "").replace(" Mint", "");
-            Nature nature = Natures.INSTANCE.getNature(natureStr.toLowerCase());
+            Nature nature = Natures.getNature(natureStr.toLowerCase());
             if (nature == null) continue;
             if (nature.equals(pokemon.getNature())) {
                 ItemStack itemStack = new ItemStack(Blocks.BARRIER);
