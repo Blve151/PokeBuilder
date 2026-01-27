@@ -1,6 +1,7 @@
 package dev.blu3.pokebuilder.utils;
 
 import com.cobblemon.mod.common.api.moves.Move;
+import com.cobblemon.mod.common.api.pokemon.*;
 import com.cobblemon.mod.common.api.pokemon.stats.Stat;
 import com.cobblemon.mod.common.api.pokemon.stats.Stats;
 import com.cobblemon.mod.common.pokemon.EVs;
@@ -14,7 +15,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static com.cobblemon.mod.common.api.pokemon.Natures.INSTANCE;
 import static dev.blu3.pokebuilder.utils.Utils.baseStats;
 import static dev.blu3.pokebuilder.utils.Utils.isHA;
 
@@ -73,20 +73,16 @@ public class PokeLoreUtils {
     }
 
     private static String getMoves(Pokemon pokemon) {
-        StringBuilder movesBuilder = new StringBuilder();
+        List<String> moves = new ArrayList<>();
         for (Move move : pokemon.getMoveSet().getMoves()) {
+            if (move == null) continue;
             String moveName = move.getDisplayName().getString();
-            if (!moveName.equals("")) {
-                movesBuilder.append("§e").append(moveName).append("§3 / ");
-            } else {
-                movesBuilder.append("§e" + "§cNone §3/");
+            if (!moveName.isEmpty()) {
+                moves.add("§e" + moveName);
             }
         }
-        String moves = movesBuilder.toString();
-        moves = moves.substring(0, moves.length() - 2);
-        return moves;
+        return moves.isEmpty() ? "§cNone" : String.join("§3 / ", moves);
     }
-
 
     private static String getStatString (Stats stat){
         return switch (stat) {
@@ -143,45 +139,45 @@ public class PokeLoreUtils {
 
     private static String getNatureString (Nature natureType){
         String nature = Utils.parseLang(natureType.getDisplayName());
-        if (INSTANCE.getLONELY().equals(natureType)) {
+        if (Natures.LONELY.equals(natureType)) {
             nature += " §3(§a+Atk §3: §c-Def§3)";
-        } else if (INSTANCE.getBRAVE().equals(natureType)) {
+        } else if (Natures.BRAVE.equals(natureType)) {
             nature += " §3(§a+Atk §3: §c-Spe§3)";
-        } else if (INSTANCE.getADAMANT().equals(natureType)) {
+        } else if (Natures.ADAMANT.equals(natureType)) {
             nature += " §3(§a+Atk §3: §c-Sp.Atk§3)";
-        } else if (INSTANCE.getNAUGHTY().equals(natureType)) {
+        } else if (Natures.NAUGHTY.equals(natureType)) {
             nature += " §3(§a+Atk §3: §c-Sp.Def§3)";
-        } else if (INSTANCE.getBOLD().equals(natureType)) {
+        } else if (Natures.BOLD.equals(natureType)) {
             nature += " §3(§a+Def §3: §c-Atk§3)";
-        } else if (INSTANCE.getRELAXED().equals(natureType)) {
+        } else if (Natures.RELAXED.equals(natureType)) {
             nature += " §3(§a+Def §3: §c-Spe§3)";
-        } else if (INSTANCE.getIMPISH().equals(natureType)) {
+        } else if (Natures.IMPISH.equals(natureType)) {
             nature += " §3(§a+Def §3: §c-Sp.Atk§3)";
-        } else if (INSTANCE.getLAX().equals(natureType)) {
+        } else if (Natures.LAX.equals(natureType)) {
             nature += " §3(§a+Def §3: §c-Sp.Def§3)";
-        } else if (INSTANCE.getTIMID().equals(natureType)) {
+        } else if (Natures.TIMID.equals(natureType)) {
             nature += " §3(§a+Spe §3: §c-Atk§3)";
-        } else if (INSTANCE.getHASTY().equals(natureType)) {
+        } else if (Natures.HASTY.equals(natureType)) {
             nature += " §3(§a+Spe §3: §c-Def§3)";
-        } else if (INSTANCE.getJOLLY().equals(natureType)) {
+        } else if (Natures.JOLLY.equals(natureType)) {
             nature += " §3(§a+Spe §3: §c-Sp.Atk§3)";
-        } else if (INSTANCE.getNAIVE().equals(natureType)) {
+        } else if (Natures.NAIVE.equals(natureType)) {
             nature += " §3(§a+Spe §3: §c-Sp.Def§3)";
-        } else if (INSTANCE.getMODEST().equals(natureType)) {
+        } else if (Natures.MODEST.equals(natureType)) {
             nature += " §3(§a+Sp.Atk §3: §c-Atk§3)";
-        } else if (INSTANCE.getMILD().equals(natureType)) {
+        } else if (Natures.MILD.equals(natureType)) {
             nature += " §3(§a+Sp.Atk §3: §c-Def§3)";
-        } else if (INSTANCE.getQUIET().equals(natureType)) {
+        } else if (Natures.QUIET.equals(natureType)) {
             nature += " §3(§a+Sp.Atk §3: §c-Spe§3)";
-        } else if (INSTANCE.getRASH().equals(natureType)) {
+        } else if (Natures.RASH.equals(natureType)) {
             nature += " §3(§a+Sp.Atk §3: §c-Sp.Def§3)";
-        } else if (INSTANCE.getCALM().equals(natureType)) {
+        } else if (Natures.CALM.equals(natureType)) {
             nature += " §3(§a+Sp.Def §3: §c-Atk§3)";
-        } else if (INSTANCE.getGENTLE().equals(natureType)) {
+        } else if (Natures.GENTLE.equals(natureType)) {
             nature += " §3(§a+Sp.Def §3: §c-Def§3)";
-        } else if (INSTANCE.getSASSY().equals(natureType)) {
+        } else if (Natures.SASSY.equals(natureType)) {
             nature += " §3(§a+Sp.Def §3: §c-Spe§3)";
-        } else if (INSTANCE.getCAREFUL().equals(natureType)) {
+        } else if (Natures.CAREFUL.equals(natureType)) {
             nature += " §3(§a+Sp.Def §3: §c-Sp.Atk§3)";
         } else {
             nature += " §3(§7Neutral§3)";
